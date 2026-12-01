@@ -33,18 +33,12 @@ in
         git
         lazygit
         dotbot
-        cambalache
     ];
 
     browsers = with pkgs; [
         firefox
         ungoogled-chromium
         librewolf
-    ];
-
-    editors = with pkgs; [
-        # inputs.kvim.packages.${system}.neuvim
-        # nvchad
     ];
 
     desktop = with pkgs; [
@@ -65,9 +59,6 @@ in
         })
 	      kitty
 	      foot
-        blackbox-terminal
-        ptyxis
-        vesktop
         parabolic
         errands
         authenticator
@@ -96,6 +87,7 @@ in
         inputs.icon-browser.packages.${system}.default
         nautilus
         gapless
+        rufin
     ];
 
     email = with pkgs; [
@@ -117,17 +109,20 @@ in
         glib
         libsecret
         libinput
-        gnome-themes-extra
         gsettings-desktop-schemas
-        adw-gtk3
-        colloid-gtk-theme
-        fluent-gtk-theme
-        orchis-theme
     ];
 
     network = with pkgs; [
         tailscale
         trayscale
+    ];
+
+    themes = with pkgs; [
+        gnome-themes-extra
+        adw-gtk3
+        colloid-gtk-theme
+        fluent-gtk-theme
+        orchis-theme
     ];
 
     icons = with pkgs; [
