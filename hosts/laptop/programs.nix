@@ -55,6 +55,13 @@
 
         dconf = {
             enable = true;
+            profiles.user.databases = [
+                {
+                    settings."org/gnome/desktop/interface" = {
+                        icon-theme = "Adwaita";
+                    };
+                }
+            ];
         };
 
         kvim = {
@@ -64,5 +71,7 @@
                 markdown-oxide
             ];
         };
+
+        seahorse.enable = true;
     };
 }
