@@ -5,7 +5,7 @@ files = ["inputs.toml", "window_rule.toml", "keybinds.toml", "scratchpad.toml"]
 files = ["noctalia.toml"]
 
 [general]
-autostart = ["noctalia", "otd-daemon"]
+autostart = ["noctalia", "otd-daemon", "protonmail-bridge --noninteractive"]
 xwayland_native_resolution = true
 
 [events]
