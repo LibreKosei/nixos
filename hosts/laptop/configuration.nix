@@ -71,6 +71,20 @@ in
             evolution-data-server.enable = true;
         };
 
+        flatpak = {
+            enable = true;
+
+            packages = [
+                "ar.xjuan.Cambalache"
+                {
+                    appId = "dev.aperte.Todav";
+                    bundle = inputs.todav-flatpak.outPath;
+                    sha256 = inputs.todav-flatpak.narHash;
+                }
+                "com.github.tchx84.Flatseal"
+            ];
+        };
+
         libinput.enable = true;
         
         udisks2.enable = true;
@@ -105,7 +119,7 @@ in
 
         tailscale.enable = true;
 
-        dbus.packages = [ pkgs.nautilus ];
+        dbus.packages = [ pkgs.nautilus pkgs.gnome-keyring pkgs.gcr_4 ];
 
         syncthing = {
             enable = true;
@@ -139,7 +153,6 @@ in
                     audio
                     shell
                     browsers
-                    editors 
                     desktop
                     email
                     qtPackages 
@@ -149,6 +162,7 @@ in
                     icons
                     cursor
                     wayland
+                    themes
                 ]);
             };
         };
@@ -188,6 +202,9 @@ in
             CLUTTER_BACKEND = "wayland";
             XDG_SESSION_TYPE = "wayland";
             XDG_CURRENT_DESKTOP = "Hyprland";
+            XDG_DATA_DIRS = let 
+                schemas = pkgs.gsettings-desktop-schemas;
+            in [ "/var/lib/flatpak/exports/share/" "${schemas}/share/gsettings-schemas/${schemas.name}" ];
             LIBVA_DRIVER_NAME = "iHD";
             GAME_NATIVE_GLFW = "1";
             XCURSOR_THEME = "Bibata-Modern-Amber";
@@ -215,6 +232,7 @@ in
                 "https://nix-community.cachix.org"
                 "https://umbriel.cachix.org"
                 "https://noctalia.cachix.org"
+                "https://freesmlauncher.cachix.org"
             ];
             trusted-substituters = [ "https://hyprland.cachix.org" ];
             trusted-public-keys = [ 
@@ -222,6 +240,7 @@ in
                 "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
                 "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
                 "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+                "freesmlauncher.cachix.org-1:hX0BqSt13djXVbhagJ6toEEBA15xxZPWwKGpYksuiQ0="
             ];
             trusted-users = [ "root" "@wheel" ];
         };
@@ -262,6 +281,15 @@ in
                 fcitx5-gtk
                 fcitx5-hangul
             ];
+        };
+    };
+    systemd.user.services.gnome-keyring = {
+        description = "GNOME Keyring";
+        wantedBy = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        serviceConfig = {
+            ExecStart = "/run/wrappers/bin/gnome-keyring-daemon --start --foreground --components=pkcs11,secrets,ssh";
+            Restart = "on-abort";
         };
     };
 }
