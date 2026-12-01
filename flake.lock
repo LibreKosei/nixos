@@ -139,6 +139,21 @@
         "type": "github"
       }
     },
+    "nix-flatpak": {
+      "locked": {
+        "lastModified": 1791644268,
+        "narHash": "sha256-f7Z4PmfnRxf7+37NN48ep+KsQauGtL5REE99pJtMNp8=",
+        "owner": "gmodena",
+        "repo": "nix-flatpak",
+        "rev": "02656785ab214fa1c9655f1beaaf0269eeeec2ca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gmodena",
+        "repo": "nix-flatpak",
+        "type": "github"
+      }
+    },
     "nix-minecraft": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -340,10 +355,12 @@
         "hylki": "hylki",
         "icon-browser": "icon-browser",
         "kvim": "kvim",
+        "nix-flatpak": "nix-flatpak",
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs_6",
         "noctalia": "noctalia",
         "pebble-icon-theme": "pebble-icon-theme",
+        "todav-flatpak": "todav-flatpak",
         "umbriel": "umbriel"
       }
     },
@@ -360,6 +377,18 @@
         "owner": "nix-systems",
         "repo": "default",
         "type": "github"
+      }
+    },
+    "todav-flatpak": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-wrSPh5Ra2NWyRFSCKg+d9FHlfkQbC4uh/hl13XNCclk=",
+        "type": "file",
+        "url": "https://github.com/AperteDev/todav/releases/download/v2.9.0/dev.aperte.Todav-x86_64.flatpak"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/AperteDev/todav/releases/download/v2.9.0/dev.aperte.Todav-x86_64.flatpak"
       }
     },
     "umbriel": {
