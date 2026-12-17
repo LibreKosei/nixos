@@ -82,6 +82,7 @@ in
                     sha256 = inputs.todav-flatpak.narHash;
                 }
                 "com.github.tchx84.Flatseal"
+                "re.sonny.Workbench"
             ];
         };
 

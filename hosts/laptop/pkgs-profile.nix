@@ -63,6 +63,7 @@ in
         errands
         authenticator
         rnote
+        typesetter
         keepassxc
         (pkgs.symlinkJoin {
             name = "tagger-wrapped";
