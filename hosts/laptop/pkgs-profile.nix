@@ -65,6 +65,7 @@ in
         rnote
         typesetter
         keepassxc
+        vesktop
         (pkgs.symlinkJoin {
             name = "tagger-wrapped";
             paths = [ pkgs.tagger ];

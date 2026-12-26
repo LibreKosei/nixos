@@ -248,7 +248,7 @@ in
     };
 
     # time 
-    time.timeZone = "Asia/Kuala_Lumpur";
+    time.timeZone = "Asia/Tokyo";
 
     # font
     fonts = {
